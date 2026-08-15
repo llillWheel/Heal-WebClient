@@ -18,8 +18,8 @@
   --color-field: #242424;
 
   /* The viewer surround is LIGHTER than app chrome. In light mode a dark
-     surround reads as "document"; in dark mode it reads as a hole, and a
-     white A4 scan against near-black is punishing over a shift. */
+      surround reads as "document"; in dark mode it reads as a hole, and a
+      white A4 scan against near-black is punishing over a shift. */
   --color-viewer: #2e2e2e;
 
   /* Never pure white — #fff on dark glares. */
@@ -29,8 +29,8 @@
   --color-ink-faint: #6e6e6e;
 
   /* The entire alarm budget. Attention is spent ONLY on states where the
-     pharmacy is blocked; danger only on destructive actions. Both are
-     desaturated — light-mode stops vibrate against dark. */
+      pharmacy is blocked; danger only on destructive actions. Both are
+      desaturated — light-mode stops vibrate against dark. */
   --color-attention: #e0b252;
   --color-attention-surface: #e0b2521a;
   --color-danger: #f87171;
@@ -71,6 +71,35 @@
   --ring: var(--color-ink-muted);
 }
 
+/*
+  Teaches Tailwind v4 compiler to generate utility classes (bg-*, text-*, border-*)
+  from the CSS custom properties above without losing runtime variable reactivity.
+*/
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -82,7 +111,7 @@
   }
 
   /* Tabular figures everywhere numbers are compared down a column —
-     timestamps, references, zoom percentages. */
+      timestamps, references, zoom percentages. */
   .tnum {
     font-variant-numeric: tabular-nums;
   }

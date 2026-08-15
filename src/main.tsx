@@ -5,7 +5,7 @@ import { RouterProvider, createRouter } from "@tanstack/react-router"
 import { queryClient, setUnauthorizedHandler } from "@/lib/query-client"
 import { enableMocking } from "@/mocks/enable"
 import { routeTree } from "@/routeTree.gen"
-import "@fontsource-variable/inter/latin.css"
+import "@fontsource-variable/inter";
 import "@/styles/theme.css"
 
 const router = createRouter({

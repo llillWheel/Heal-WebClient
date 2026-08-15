@@ -20,7 +20,7 @@ type OrdersSearch = OrderFilters & { orderId?: string }
 
 /** `_app` is pathless, so this still resolves at /orders — it just inherits
  *  the authenticated shell. */
-export const Route = createFileRoute("/_app/orders")({
+export const Route = createFileRoute("/app/orders")({
   /** Hand-written rather than pulling in a schema library for four fields.
    *  Unrecognised values are dropped, so a hand-edited URL cannot inject a
    *  bogus lane into the query key. */

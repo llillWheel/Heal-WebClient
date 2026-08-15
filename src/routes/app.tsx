@@ -10,7 +10,7 @@ import { ordersQueries } from "@/features/orders"
  * Everything requiring a session nests under here. `/`, `/login` and
  * `/signup` stay outside it and render without app chrome.
  */
-export const Route = createFileRoute("/_app")({
+export const Route = createFileRoute("/app")({
   component: AppLayout,
 })
 

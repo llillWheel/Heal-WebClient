@@ -1,74 +1,50 @@
-import type { OrderState } from "@/features/orders/lib/order-status"
-import type { TransitionName } from "@/features/orders/lib/order-transitions"
-
-/** The scan. The backend converts the patient's upload to WebP and reports
- *  how many pages resulted; the client never sees a PDF. */
-export type OrderDocument = {
-  id: string
-  label: string
-  pageCount: number
+/**
+ * 2D coordinate point representing positions in container or canvas space.
+ */
+export type Point = {
+  x: number
+  y: number
 }
 
-/** Constraints the patient set at submission. Consulted on the way BACK —
- *  when the shelf forces the question — not on the way in. */
-export type PrescriptionOptions = {
-  allowGenerics: boolean
-  allowSubstitutions: boolean
-  patientNote: string | null
+/**
+ * 2D dimensions for image elements, pages, or the container viewport.
+ */
+export type Size = {
+  width: number
+  height: number
 }
 
-export type OrderPatient = {
-  name: string
-  email: string
-  phone: string
-  preferredLanguage: string
+/**
+ * Discrete 90-degree step rotations supported by the document viewer.
+ */
+export type Rotation = 0 | 90 | 180 | 270
+
+/**
+ * Active transform state for the viewport.
+ */
+export type Viewport = {
+  zoom: number
+  pan: Point
+  rotation: Rotation
 }
 
-export type HistoryEntry = {
-  id: string
-  /** Matches a key in `copy.history`, so entries translate with the UI. */
-  kind: string
-  actor: string | null
-  at: string
-}
+/**
+ * Async function signature for loading an individual document page blob by source string.
+ */
+export type PageLoader = (
+  src: string,
+  signal?: AbortSignal
+) => Promise<Blob>
 
-export type OrderSummary = {
-  id: string
-  /** Staff-entered, ties a Heal order to the pharmacy's own system. Absent
-   *  until someone fills it in — hence nullable. */
-  pharmacyReference: string | null
-  patientName: string
-  state: OrderState
-  submittedAt: string
-  /** Only ever set while `state === "ready"`. */
-  expiresAt: string | null
-  unread: boolean
-}
+/**
+ * Fitting modes supported by the viewport calculations and toolbar controls.
+ */
+export type FitMode = "contain" | "cover" | "width" | "height" | "actual" | "fit"
 
-export type Order = Omit<OrderSummary, "patientName"> & {
-  patient: OrderPatient
-  options: PrescriptionOptions
-  documents: OrderDocument[]
-  history: HistoryEntry[]
-}
-
-export type OrderFilters = {
-  lane: string
-  search?: string
-  page: number
-}
-
-export type Paginated<T> = {
-  items: T[]
-  page: number
-  pageCount: number
-  total: number
-  /** Per-lane counts, so the tabs are informative before you click them. */
-  laneCounts: Record<string, number>
-  unreadCount: number
-}
-
-export type TransitionRequest = {
-  orderId: string
-  transition: TransitionName
-}
+/**
+ * State of an individual page inside use-document-pages.
+ */
+export type PageState =
+  | { status: "loading" }
+  | { status: "ready"; url: string }
+  | { status: "error"; error: Error }
