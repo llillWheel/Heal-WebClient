@@ -1,3 +1,4 @@
+// src/routes/_app/orders.tsx (or src/routes/app/orders.tsx)
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { Search } from "lucide-react"
@@ -13,17 +14,12 @@ import {
   ordersQueries,
   useMarkRead,
 } from "@/features/orders"
-import { useCopy } from "@/i18n/use-translation"
 import type { OrderFilters, OrderLane } from "@/features/orders"
+import { useCopy } from "@/i18n/use-translation"
 
 type OrdersSearch = OrderFilters & { orderId?: string }
 
-/** `_app` is pathless, so this still resolves at /orders — it just inherits
- *  the authenticated shell. */
 export const Route = createFileRoute("/app/orders")({
-  /** Hand-written rather than pulling in a schema library for four fields.
-   *  Unrecognised values are dropped, so a hand-edited URL cannot inject a
-   *  bogus lane into the query key. */
   validateSearch: (search: Record<string, unknown>): OrdersSearch => {
     const page = Number(search.page)
     return {
@@ -33,7 +29,6 @@ export const Route = createFileRoute("/app/orders")({
       orderId: typeof search.orderId === "string" ? search.orderId : undefined,
     }
   },
-  // Required, or the loader will not re-run when search params change.
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) =>
     context.queryClient.ensureQueryData(
@@ -50,8 +45,6 @@ function OrdersRoute() {
 
   const list = useSuspenseQuery(ordersQueries.list({ lane, search, page }))
 
-  // Not suspense: suspending here would blank the table you are still working
-  // from. The sheet carries its own skeleton instead.
   const detail = useQuery({
     ...ordersQueries.detail(orderId ?? ""),
     enabled: Boolean(orderId),
@@ -73,8 +66,6 @@ function OrdersRoute() {
 
   return (
     <main className="flex min-w-0 flex-1">
-      {/* The sheet covers the TABLE, never app chrome. At 132px the patient
-          column stays pinned so you keep your place while scrolling. */}
       <div className={isSheetOpen ? "w-[132px] shrink-0 p-3.5" : "flex-1 p-3.5"}>
         {!isSheetOpen && (
           <>
