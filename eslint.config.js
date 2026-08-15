@@ -6,7 +6,9 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  // routeTree.gen.ts is regenerated on every build and is not ours to fix.
+  // Linting it produces noise that can never be actioned.
+  globalIgnores(['dist', 'src/routeTree.gen.ts', 'public/mockServiceWorker.js']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
